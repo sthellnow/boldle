@@ -5,4 +5,4 @@ export type GuessResponse = { matchCount: number; isCorrect: boolean; gameOver: 
 export type SearchResult = { id: string; name: string; aliases: string[] };
 export type TodayInfo = { date: string; number: number; maxGuesses: number };
 export type SavedGame = { date: string; guesses: GuessEntry[]; status: "playing" | "won" | "lost"; answer?: Answer; state?: string };
-export const MAX_GUESSES = 6;
+export const MAX_GUESSES = 8;
