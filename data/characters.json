@@ -139,7 +139,7 @@
       "race": "werebeast",
       "role": "supporter",
       "position": "middle",
-      "attackType": "magic"
+      "attackType": "physical"
     }
   },
   {
@@ -837,7 +837,7 @@
     "aliases": [],
     "image": "/assets/characters/065.webp",
     "attributes": {
-      "personality": "innocent",
+      "personality": "depressed",
       "race": "dragon",
       "role": "dealer",
       "position": "middle",
@@ -1162,10 +1162,10 @@
     "aliases": [],
     "image": "/assets/characters/090.webp",
     "attributes": {
-      "personality": "mad",
-      "race": "phantom",
-      "role": "dealer",
-      "position": "middle",
+      "personality": "innocent",
+      "race": "elf",
+      "role": "tank",
+      "position": "front",
       "attackType": "magic"
     }
   },
@@ -1214,7 +1214,7 @@
     "aliases": [],
     "image": "/assets/characters/094.webp",
     "attributes": {
-      "personality": "resonance",
+      "personality": "depressed",
       "race": "sprite",
       "role": "supporter",
       "position": "all",
