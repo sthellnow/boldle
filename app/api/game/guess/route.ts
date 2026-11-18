@@ -1,0 +1,39 @@
+import { NextResponse } from "next/server";
+import { getById } from "@/lib/characters";
+import { answerFor, countMatches, signState, toPublicAnswer, verifyState } from "@/lib/game";
+import { kstDate } from "@/lib/date";
+import { MAX_GUESSES } from "@/types/game";
+
+const NO_STORE = { "Cache-Control": "no-store" };
+const fail = (code: string, status = 400) => NextResponse.json({ error: code }, { status, headers: NO_STORE });
+
+export async function POST(req: Request) {
+  let body: any;
+  try { body = await req.json(); } catch { return fail("INVALID_BODY"); }
+  const { characterId, date, previousGuesses, state } = body ?? {};
+  if (
+    typeof characterId !== "string" || typeof date !== "string" ||
+    !Array.isArray(previousGuesses) || !previousGuesses.every((x) => typeof x === "string")
+  ) return fail("INVALID_BODY");
+
+  if (date !== kstDate()) return fail("DATE_MISMATCH");
+  if (!verifyState(date, previousGuesses, state)) return fail("INVALID_STATE");
+  const guess = getById(characterId);
+  if (!guess) return fail("INVALID_CHARACTER");
+  if (previousGuesses.includes(characterId)) return fail("DUPLICATE");
+  if (previousGuesses.length >= MAX_GUESSES) return fail("NO_GUESSES_LEFT");
+
+  const answer = answerFor(date);
+  const isCorrect = guess.id === answer.id;
+  const gameOver = isCorrect || previousGuesses.length + 1 >= MAX_GUESSES;
+  return NextResponse.json(
+    {
+      matchCount: countMatches(guess.attributes, answer.attributes),
+      isCorrect,
+      gameOver,
+      state: signState(date, [...previousGuesses, characterId]),
+      ...(gameOver ? { answer: toPublicAnswer(answer) } : {}),
+    },
+    { headers: NO_STORE }
+  );
+}
