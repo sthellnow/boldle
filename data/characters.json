@@ -1010,8 +1010,7 @@
       "race": "sprite",
       "role": "dealer",
       "position": "back",
-      "attackType": "magic",
-      "waifu": "내 아내임."
+      "attackType": "magic"
     }
   },
   {
