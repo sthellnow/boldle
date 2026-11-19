@@ -44,12 +44,7 @@ export default function GuessHistory({ guesses }: { guesses: GuessEntry[] }) {
       <ol className="space-y-2" aria-label="추측 결과">
         {guesses.map((g) => (
           <li key={g.id} className="rounded-2xl bg-white px-4 py-3 shadow-sm">
-            <div className="flex items-center justify-between">
-              <span className="truncate">{g.name}</span>
-              <span className={`ml-3 shrink-0 rounded-full px-3 py-1 font-display text-lg ${g.matchCount === 5 ? "bg-mint" : "bg-sun/60"}`}>
-                {g.matchCount}개 일치
-              </span>
-            </div>
+            <p className="truncate">{g.name}</p>
             {g.attributes && (
               <ul className="mt-2 grid grid-cols-5 gap-1.5 text-center">
                 {g.attributes.slice().sort((a, b) => ATTR_ORDER.indexOf(a.key) - ATTR_ORDER.indexOf(b.key)).map((a) => (

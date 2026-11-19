@@ -32,10 +32,10 @@ export function buildShareText(game: SavedGame, number: number, max: number) {
       .sort((a, b) => ATTR_ORDER.indexOf(a.key) - ATTR_ORDER.indexOf(b.key))
       .map((a) => a.matched ? "✅" : "❌")
       .join("");
-    return indicators ? `${g.matchCount}개 일치\n${indicators}` : `${g.matchCount}개 일치`;
-  }).join("\n");
+    return indicators || "";
+  }).filter(Boolean).join("\n");
   const score = game.status === "won" ? `${game.guesses.length}/${max}` : `X/${max}`;
-  return `Boldle #${String(number).padStart(3, "0")}\n\n${lines}\n\n${score}`;
+  return `Boldle #${String(number).padStart(3, "0")}${lines ? `\n\n${lines}` : ""}\n\n${score}`;
 }
 
 async function copy(text: string) {
@@ -54,6 +54,7 @@ export default function GameResult({ game, number, maxGuesses }: Props) {
   const won = game.status === "won";
   return (
     <section className="rounded-3xl bg-white p-5 shadow-md">
+      <p className="mb-2 text-center text-xs text-ink/60">주의: 아래 결과와 풀이 과정에는 스포일러가 있을 수 있어요.</p>
       <h2 className="font-display text-2xl">{won ? `정답이에요! ${game.guesses.length}번 만에 맞혔어요` : "아쉬워요, 다음 기회에!"}</h2>
       {a && (
         <div className="mt-4">
