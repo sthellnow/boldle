@@ -54,7 +54,6 @@ export default function GameResult({ game, number, maxGuesses }: Props) {
   const won = game.status === "won";
   return (
     <section className="rounded-3xl bg-white p-5 shadow-md">
-      <p className="mb-2 text-center text-xs text-ink/60">주의: 아래의 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있어요.</p>
       <h2 className="font-display text-2xl">{won ? `정답이에요! ${game.guesses.length}번 만에 맞혔어요` : "아쉬워요, 다음 기회에!"}</h2>
       {a && (
         <div className="mt-4">
@@ -89,6 +88,7 @@ export default function GameResult({ game, number, maxGuesses }: Props) {
         {copied === true && "복사했어요. 원하는 곳에 붙여넣으세요."}
         {copied === false && "복사하지 못했어요. 브라우저 권한을 확인해 주세요."}
       </p>
+      <p className="mb-2 text-center text-xs text-ink/60">주의: 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있어요.</p>
     </section>
   );
 }
