@@ -48,7 +48,7 @@ export default function CharacterSearch({ guessedIds, disabled, busy, onSubmit }
           onChange={(e) => { setQuery(e.target.value); setSelected(null); }}
           onKeyDown={onKey}
           disabled={disabled}
-          placeholder={disabled ? "게임이 종료되었어요" : "캐릭터 이름이나 별칭을 검색하세요"}
+          placeholder={disabled ? "게임이 종료되었어요" : "사도의 이름을 검색하세요"}
           aria-label="캐릭터 검색"
           className="min-w-0 flex-1 rounded-2xl border-2 border-ink/20 bg-white px-4 py-3 text-base outline-none focus:border-pink focus-visible:ring-2 focus-visible:ring-pink/40 disabled:opacity-50"
         />
