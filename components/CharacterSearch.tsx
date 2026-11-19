@@ -88,7 +88,7 @@ export default function CharacterSearch({
           onKeyDown={onKey}
           disabled={disabled}
           placeholder={
-            disabled ? "게임이 종료되었어요" : "사도 이름이나 별칭을 검색하세요"
+            disabled ? "게임이 종료되었어요" : "사도 이름을 검색하세요"
           }
           aria-label='사도 검색'
           className='min-w-0 flex-1 rounded-2xl border-2 border-ink/20 bg-white px-4 py-3 text-base outline-none focus:border-pink focus-visible:ring-2 focus-visible:ring-pink/40 disabled:opacity-50'
