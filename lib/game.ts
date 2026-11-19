@@ -3,7 +3,7 @@ import { createHash, createHmac, timingSafeEqual } from "crypto";
 import dailyRaw from "@/data/daily-answers.json";
 import { characters, getById, type Character } from "./characters";
 import { prevDate } from "./date";
-import type { Answer, Attributes } from "@/types/game";
+import { ATTR_ORDER, type Answer, type AttrResult, type Attributes } from "@/types/game";
 
 function secret(): string {
   const s = process.env.DAILY_SECRET;
@@ -51,15 +51,14 @@ export function verifyState(date: string, ids: string[], token: unknown): boolea
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-// 성격 '공명', 배치열 '모든열'은 모든 값과 일치로 간주
-export function countMatches(a: Attributes, b: Attributes): number {
-  let score = 0;
-  if (a.personality === b.personality || a.personality === "resonance" || b.personality === "resonance") score++;
-  if (a.race === b.race) score++;
-  if (a.role === b.role) score++;
-  if (a.position === b.position || a.position === "all" || b.position === "all") score++;
-  if (a.attackType === b.attackType) score++;
-  return score;
+// 속성별 비교. 일치한 속성만 추측 캐릭터의 값을 함께 반환한다.
+export function compareAttributes(guess: Attributes, answer: Attributes): AttrResult[] {
+  return ATTR_ORDER.map((key) => {
+    const g = guess[key];
+    const a = answer[key];
+    if (g !== a) return { key, matched: false };
+    return { key, matched: true, value: g };
+  });
 }
 
 export const toPublicAnswer = (c: Character): Answer => ({

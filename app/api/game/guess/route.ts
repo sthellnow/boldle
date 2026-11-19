@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getById } from "@/lib/characters";
-import { answerFor, countMatches, signState, toPublicAnswer, verifyState } from "@/lib/game";
+import { answerFor, compareAttributes, signState, toPublicAnswer, verifyState } from "@/lib/game";
 import { kstDate } from "@/lib/date";
 import { MAX_GUESSES } from "@/types/game";
 
@@ -24,11 +24,13 @@ export async function POST(req: Request) {
   if (previousGuesses.length >= MAX_GUESSES) return fail("NO_GUESSES_LEFT");
 
   const answer = answerFor(date);
+  const attributes = compareAttributes(guess.attributes, answer.attributes);
   const isCorrect = guess.id === answer.id;
   const gameOver = isCorrect || previousGuesses.length + 1 >= MAX_GUESSES;
   return NextResponse.json(
     {
-      matchCount: countMatches(guess.attributes, answer.attributes),
+      matchCount: attributes.filter((x) => x.matched).length,
+      attributes,
       isCorrect,
       gameOver,
       state: signState(date, [...previousGuesses, characterId]),
