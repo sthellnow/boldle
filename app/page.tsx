@@ -80,6 +80,7 @@ export default function Home() {
         <p className="mt-1 text-sm text-ink/70">
           {today ? `#${String(today.number).padStart(3, "0")} · ${formatKorean(today.date)}` : "\u00A0"}
         </p>
+        <p className="mt-2 text-xs text-ink/60">문제는 한국 시간 매일 자정에 초기화돼요.</p>
       </header>
 
       {game && today ? (
