@@ -76,7 +76,7 @@ export default function CharacterSearch({ guessedIds, disabled, busy, onSubmit }
         </ul>
       )}
       {query.trim() && !selected && results.length === 0 && (
-        <p className="mt-2 px-1 text-sm text-ink/60">검색 결과가 없어요. 이미 제출한 캐릭터는 목록에 나오지 않아요.</p>
+        <p className="mt-2 px-1 text-sm text-ink/60">검색 결과가 없어요. 이미 입력한 사도는 목록에 나오지 않아요.</p>
       )}
     </div>
   );
