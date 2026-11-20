@@ -32,18 +32,11 @@ type Props = {
 };
 
 export function buildShareText(game: SavedGame, number: number, max: number) {
-  const attributeEmoji: Record<(typeof ATTR_ORDER)[number], string> = {
-    race: "✅",
-    personality: "✅",
-    role: "✅",
-    attackType: "✅",
-    position: "✅",
-  };
   const lines = game.guesses.map((g) => {
     const indicators = g.attributes
       ?.slice()
       .sort((a, b) => ATTR_ORDER.indexOf(a.key) - ATTR_ORDER.indexOf(b.key))
-      .map((a) => a.matched ? attributeEmoji[a.key] : "❌")
+      .map((a) => a.matched ? "✅" : "❌")
       .join("");
     return indicators || "";
   }).filter(Boolean).join("\n");
