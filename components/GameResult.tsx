@@ -32,11 +32,18 @@ type Props = {
 };
 
 export function buildShareText(game: SavedGame, number: number, max: number) {
+  const attributeEmoji: Record<(typeof ATTR_ORDER)[number], string> = {
+    race: "🧬",
+    personality: "🎭",
+    role: "🛡️",
+    attackType: "💥",
+    position: "📍",
+  };
   const lines = game.guesses.map((g) => {
     const indicators = g.attributes
       ?.slice()
       .sort((a, b) => ATTR_ORDER.indexOf(a.key) - ATTR_ORDER.indexOf(b.key))
-      .map((a) => a.matched ? "✅" : "❌")
+      .map((a) => a.matched ? attributeEmoji[a.key] : "❌")
       .join("");
     return indicators || "";
   }).filter(Boolean).join("\n");
@@ -103,7 +110,7 @@ export default function GameResult({ game, number, maxGuesses, practice = false,
             {copied === true && "복사했어요. 원하는 곳에 붙여넣으세요."}
             {copied === false && "복사하지 못했어요. 브라우저 권한을 확인해 주세요."}
           </p>
-          <p className="mb-2 text-center text-xs text-ink/60">주의: 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있어요.</p>
+          <p className="mb-2 text-center text-xs text-ink/60">주의: 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있습니다.</p>
         </>
       )}
     </section>
