@@ -23,7 +23,13 @@ function AttrIcon({ attr, value }: { attr: string; value: string }) {
   );
 }
 
-type Props = { game: SavedGame; number: number; maxGuesses: number };
+type Props = {
+  game: SavedGame;
+  number: number;
+  maxGuesses: number;
+  practice?: boolean;
+  onNewPracticeRound?: () => void;
+};
 
 export function buildShareText(game: SavedGame, number: number, max: number) {
   const lines = game.guesses.map((g) => {
@@ -48,7 +54,7 @@ async function copy(text: string) {
   return ok;
 }
 
-export default function GameResult({ game, number, maxGuesses }: Props) {
+export default function GameResult({ game, number, maxGuesses, practice = false, onNewPracticeRound }: Props) {
   const [copied, setCopied] = useState<null | boolean>(null);
   const a = game.answer;
   const won = game.status === "won";
@@ -78,17 +84,28 @@ export default function GameResult({ game, number, maxGuesses }: Props) {
           </ul>
         </div>
       )}
-      <button
-        onClick={async () => setCopied(await copy(buildShareText(game, number, maxGuesses)))}
-        className="mt-5 w-full rounded-2xl bg-mint px-4 py-3 font-display text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
-      >
-        결과 복사
-      </button>
-      <p className="mt-2 h-5 text-center text-sm" role="status">
-        {copied === true && "복사했어요. 원하는 곳에 붙여넣으세요."}
-        {copied === false && "복사하지 못했어요. 브라우저 권한을 확인해 주세요."}
-      </p>
-      <p className="mb-2 text-center text-xs text-ink/60">주의: 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있어요.</p>
+      {practice ? (
+        <button
+          onClick={onNewPracticeRound}
+          className="mt-5 w-full rounded-2xl bg-mint px-4 py-3 font-display text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+        >
+          새 연습 문제
+        </button>
+      ) : (
+        <>
+          <button
+            onClick={async () => setCopied(await copy(buildShareText(game, number, maxGuesses)))}
+            className="mt-5 w-full rounded-2xl bg-mint px-4 py-3 font-display text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+          >
+            결과 복사
+          </button>
+          <p className="mt-2 h-5 text-center text-sm" role="status">
+            {copied === true && "복사했어요. 원하는 곳에 붙여넣으세요."}
+            {copied === false && "복사하지 못했어요. 브라우저 권한을 확인해 주세요."}
+          </p>
+          <p className="mb-2 text-center text-xs text-ink/60">주의: 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있습니다.</p>
+        </>
+      )}
     </section>
   );
 }
