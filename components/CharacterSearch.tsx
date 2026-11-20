@@ -34,7 +34,7 @@ export default function CharacterSearch({ guessedIds, disabled, busy, onSubmit }
   };
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.nativeEvent.isComposing) return; // 한글 조합 확정용 Enter 무시
+    if (e.nativeEvent.isComposing) return;
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.max(0, Math.min(a + 1, results.length - 1))); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); selected ? submit() : results[active] && pick(results[active]); }
@@ -48,7 +48,7 @@ export default function CharacterSearch({ guessedIds, disabled, busy, onSubmit }
           onChange={(e) => { setQuery(e.target.value); setSelected(null); }}
           onKeyDown={onKey}
           disabled={disabled}
-          placeholder={disabled ? "게임이 종료되었어요" : "사도의 이름을 검색하세요"}
+          placeholder={disabled ? "게임이 종료되었어요" : "캐릭터 이름이나 별칭을 검색하세요"}
           aria-label="캐릭터 검색"
           className="min-w-0 flex-1 rounded-2xl border-2 border-ink/20 bg-white px-4 py-3 text-base outline-none focus:border-pink focus-visible:ring-2 focus-visible:ring-pink/40 disabled:opacity-50"
         />
