@@ -129,6 +129,7 @@
       "attackType": "physical"
     }
   },
+  
   {
     "id": "apostle_011",
     "name": "디아나",
@@ -644,7 +645,7 @@
     "attributes": {
       "personality": "innocent",
       "race": "witch",
-      "role": "dealer",
+      "role": "tank",
       "position": "front",
       "attackType": "magic"
     }
@@ -722,7 +723,7 @@
     "attributes": {
       "personality": "mad",
       "race": "sprite",
-      "role": "supporter",
+      "role": "dealer",
       "position": "back",
       "attackType": "magic"
     }
@@ -748,7 +749,7 @@
     "attributes": {
       "personality": "innocent",
       "race": "phantom",
-      "role": "dealer",
+      "role": "supporter",
       "position": "back",
       "attackType": "magic"
     }
@@ -1099,7 +1100,7 @@
     "attributes": {
       "personality": "depressed",
       "race": "mystic",
-      "role": "supporter",
+      "role": "dealer",
       "position": "middle",
       "attackType": "magic"
     }
@@ -1387,7 +1388,7 @@
       "race": "sprite",
       "role": "supporter",
       "position": "back",
-      "attackType": "magic"
+      "attackType": "physical"
     }
   },
   {
@@ -1502,7 +1503,7 @@
     "attributes": {
       "personality": "composed",
       "race": "phantom",
-      "role": "dealer",
+      "role": "tank",
       "position": "front",
       "attackType": "physical"
     }
@@ -1607,8 +1608,8 @@
       "personality": "composed",
       "race": "phantom",
       "role": "supporter",
-      "position": "middle",
-      "attackType": "physical"
+      "position": "back",
+      "attackType": "magic"
     }
   },
   {
