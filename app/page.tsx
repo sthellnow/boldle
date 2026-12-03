@@ -306,12 +306,12 @@ export default function Home() {
       )}
       <footer className="mt-10 border-t border-ink/10 pt-4 text-center text-sm text-ink/60">
         <a
-          href="https://github.com/sthellnow/boldle/blob/main/README.md"
+          href="https://github.com/sthellnow/boldle"
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-pink"
         >
-          README.md
+          GitHub
         </a>
       </footer>
     </main>
