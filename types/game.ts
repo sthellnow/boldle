@@ -7,7 +7,7 @@ export type GuessEntry = { id: string; name: string; matchCount: number; attribu
 export type GuessResponse = { matchCount: number; attributes: AttrResult[]; isCorrect: boolean; gameOver: boolean; state: string; answer?: Answer };
 export type SearchResult = { id: string; name: string; aliases: string[] };
 export type TodayInfo = { date: string; number: number; maxGuesses: number };
-export type GameMode = "daily" | "practice";
+export type GameMode = "daily" | "practice" | "room";
 export type SavedGame = {
   date: string;
   guesses: GuessEntry[];
@@ -15,5 +15,7 @@ export type SavedGame = {
   answer?: Answer;
   state?: string;
   roundId?: string;
+  roomId?: string;
 };
+export type RoomInfo = { roomId: string; expiresAt: number };
 export const MAX_GUESSES = 8;

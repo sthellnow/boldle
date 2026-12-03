@@ -1,6 +1,7 @@
 import type { SavedGame } from "@/types/game";
 const KEY = "boldle:v1";
 const PRACTICE_KEY = "boldle:practice:v1";
+const ROOM_KEY = "boldle:room:v1:";
 
 export function loadGame(date: string): SavedGame {
   try {
@@ -32,4 +33,17 @@ export function loadPracticeGame(date: string): SavedGame {
 
 export function savePracticeGame(g: SavedGame) {
   try { localStorage.setItem(PRACTICE_KEY, JSON.stringify(g)); } catch {}
+}
+
+export function loadRoomGame(roomId: string, date: string): SavedGame {
+  try {
+    const s = JSON.parse(localStorage.getItem(`${ROOM_KEY}${roomId}`) ?? "null");
+    if (s && s.roomId === roomId && Array.isArray(s.guesses)) return { ...s, date };
+  } catch {}
+  return { date, guesses: [], status: "playing", roomId };
+}
+
+export function saveRoomGame(g: SavedGame) {
+  if (!g.roomId) return;
+  try { localStorage.setItem(`${ROOM_KEY}${g.roomId}`, JSON.stringify(g)); } catch {}
 }

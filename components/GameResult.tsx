@@ -28,10 +28,11 @@ type Props = {
   number: number;
   maxGuesses: number;
   practice?: boolean;
+  roomId?: string;
   onNewPracticeRound?: () => void;
 };
 
-export function buildShareText(game: SavedGame, number: number, max: number) {
+export function buildShareText(game: SavedGame, number: number, max: number, roomId?: string) {
   const lines = game.guesses.map((g) => {
     const indicators = g.attributes
       ?.slice()
@@ -41,7 +42,8 @@ export function buildShareText(game: SavedGame, number: number, max: number) {
     return indicators || "";
   }).filter(Boolean).join("\n");
   const score = game.status === "won" ? `${game.guesses.length}/${max}` : `X/${max}`;
-  return `Boldle #${String(number).padStart(3, "0")}${lines ? `\n\n${lines}` : ""}\n\n${score}`;
+  const label = roomId ? `Boldle 대결 #${roomId}` : `Boldle #${String(number).padStart(3, "0")}`;
+  return `${label}${lines ? `\n\n${lines}` : ""}\n\n${score}`;
 }
 
 async function copy(text: string) {
@@ -54,7 +56,7 @@ async function copy(text: string) {
   return ok;
 }
 
-export default function GameResult({ game, number, maxGuesses, practice = false, onNewPracticeRound }: Props) {
+export default function GameResult({ game, number, maxGuesses, practice = false, roomId, onNewPracticeRound }: Props) {
   const [copied, setCopied] = useState<null | boolean>(null);
   const a = game.answer;
   const won = game.status === "won";
@@ -94,7 +96,7 @@ export default function GameResult({ game, number, maxGuesses, practice = false,
       ) : (
         <>
           <button
-            onClick={async () => setCopied(await copy(buildShareText(game, number, maxGuesses)))}
+            onClick={async () => setCopied(await copy(buildShareText(game, number, maxGuesses, roomId)))}
             className="mt-5 w-full rounded-2xl bg-mint px-4 py-3 font-display text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
           >
             결과 복사
