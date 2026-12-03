@@ -231,7 +231,7 @@ export default function Home() {
           {today ? (
             mode === "daily"
               ? `#${String(today.number).padStart(3, "0")} · ${formatKorean(today.date)}`
-              : mode === "practice" ? "연습 모드" : roomId ? `Vs. Boldle #${roomId}` : "대결 모드"
+              : mode === "practice" ? "연습 모드" : roomId ? `vs. Boldle #${roomId}` : "대결 모드"
           ) : "\u00A0"}
         </p>
         <p className="mt-2 text-xs text-ink/60">

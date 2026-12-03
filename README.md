@@ -1,6 +1,6 @@
 # Boldle
 
-트릭컬 사도 속성 추측 게임입니다. 오늘의 문제, 연습 모드, 방 링크로 같은 정답을 푸는 **Vs. Boldle**를 제공합니다.
+트릭컬 사도 속성 추측 게임입니다. 오늘의 문제, 연습 모드, 방 링크로 같은 정답을 푸는 **vs. Boldle**를 제공합니다.
 
 ## 개발 환경 설치
 
@@ -8,7 +8,7 @@
 
 - Node.js 20 LTS 권장
 - npm
-- Vs. Boldle 방을 사용할 경우 Upstash Redis REST API 계정
+- vs. Boldle 방을 사용할 경우 Upstash Redis REST API 계정
 
 ```bash
 git clone https://github.com/sthellnow/boldle.git
@@ -37,7 +37,7 @@ Vercel에서는 아래 환경변수를 Project Settings → Environment Variable
 | 변수 | 용도 |
 | --- | --- |
 | `DAILY_SECRET` | 정답 선택 및 추측 상태 서명에 사용하는 서버 비밀값. 배포 환경에 설정하고 안정적으로 유지합니다. |
-| `UPSTASH_REDIS_REST_URL` | Vs. Boldle 방 정보를 저장하는 Upstash Redis REST URL |
+| `UPSTASH_REDIS_REST_URL` | vs. Boldle 방 정보를 저장하는 Upstash Redis REST URL |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST 인증 토큰 |
 
 방 기능을 Preview와 Production에서 각각 시험할 때는 서로 다른 Redis 데이터베이스를 쓰는 것을 권장합니다. 프로젝트에는 별도의 `test` 스크립트가 없으며, `npm run build`로 프로덕션 빌드와 타입 검사를 확인합니다.
@@ -64,14 +64,14 @@ Vercel에서는 아래 환경변수를 Project Settings → Environment Variable
 - 사용자가 새 라운드를 시작할 때마다 고유한 `roundId`로 정답을 결정합니다.
 - 연습 기록은 브라우저에 저장되며, 정답을 맞히거나 기회를 모두 사용한 뒤 새 라운드를 시작할 수 있습니다.
 
-### Vs. Boldle 방
+### vs. Boldle 방
 
 - 방 생성 시 **30분, 1시간, 3시간, 6시간, 12시간, 24시간** 중 하나를 고릅니다.
 - 방 번호는 6자리이며, 공유 URL은 `/?room=123456` 형식입니다.
 - 서버는 방 번호와 임의 해시를 Redis에 선택한 기간의 TTL과 함께 저장합니다. 서버는 이 해시로 방의 정답을 결정하므로 같은 방의 참가자는 같은 정답을 받습니다.
 - API와 Redis 등록 함수 모두 허용된 만료 시간만 받습니다. UI를 우회해 잘못된 기간을 보내도 저장되지 않습니다.
 - 각 참가자의 추측 기록은 브라우저에 별도로 저장됩니다. 방 정보는 만료되면 Redis에서 자동 삭제됩니다.
-- 결과 공유 문자열에는 `Vs. Boldle`과 방 번호가 표시됩니다.
+- 결과 공유 문자열에는 `vs. Boldle`과 방 번호가 표시됩니다.
 
 ## API
 

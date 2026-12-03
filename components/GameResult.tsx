@@ -42,7 +42,7 @@ export function buildShareText(game: SavedGame, number: number, max: number, roo
     return indicators || "";
   }).filter(Boolean).join("\n");
   const score = game.status === "won" ? `${game.guesses.length}/${max}` : `X/${max}`;
-  const label = roomId ? `Vs. Boldle #${roomId}` : `Boldle #${String(number).padStart(3, "0")}`;
+  const label = roomId ? `vs. Boldle #${roomId}` : `Boldle #${String(number).padStart(3, "0")}`;
   return `${label}${lines ? `\n\n${lines}` : ""}\n\n${score}`;
 }
 
