@@ -4,12 +4,12 @@ import { useState } from "react";
 type Props = {
   busy: boolean;
   message: string;
-  onCreate: (expiresInHours: number) => void;
+  onCreate: (expiresInMinutes: number) => void;
   onJoin: (roomId: string) => void;
 };
 
 export default function RoomLobby({ busy, message, onCreate, onJoin }: Props) {
-  const [expiresInHours, setExpiresInHours] = useState(24);
+  const [expiresInMinutes, setExpiresInMinutes] = useState(1440);
   const [roomId, setRoomId] = useState("");
 
   return (
@@ -17,22 +17,27 @@ export default function RoomLobby({ busy, message, onCreate, onJoin }: Props) {
       <div>
         <h2 className="font-display text-2xl">대결 방 만들기</h2>
         <p className="mt-1 text-sm text-ink/60">방 링크를 공유하면 같은 정답으로 함께 플레이해요.</p>
-        <label className="mt-4 block text-sm font-bold" htmlFor="room-expiry">방 유지 시간 (1~168시간)</label>
+        <label className="mt-4 block text-sm font-bold" htmlFor="room-expiry">방 유지 시간 (30분~24시간)</label>
         <div className="mt-2 flex items-center gap-2">
           <input
             id="room-expiry"
             type="number"
-            min={1}
-            max={168}
+            min={30}
+            max={1440}
             step={1}
-            value={expiresInHours}
-            onChange={(event) => setExpiresInHours(Number(event.target.value))}
+            value={expiresInMinutes}
+            onChange={(event) => setExpiresInMinutes(Number(event.target.value))}
             className="w-28 rounded-xl border-2 border-ink/20 bg-white px-3 py-2 outline-none focus:border-pink"
           />
-          <span className="text-sm text-ink/60">시간 후 만료</span>
+          <span className="text-sm text-ink/60">분 후 만료</span>
           <button
-            onClick={() => onCreate(expiresInHours)}
-            disabled={busy || !Number.isInteger(expiresInHours) || expiresInHours < 1 || expiresInHours > 168}
+            onClick={() => onCreate(expiresInMinutes)}
+            disabled={
+              busy ||
+              !Number.isInteger(expiresInMinutes) ||
+              expiresInMinutes < 30 ||
+              expiresInMinutes > 1440
+            }
             className="ml-auto rounded-xl bg-pink px-4 py-2 font-bold text-white disabled:opacity-50"
           >
             방 만들기

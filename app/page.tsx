@@ -91,14 +91,14 @@ export default function Home() {
     setLinkCopied(false);
   };
 
-  const createRoom = async (expiresInHours: number) => {
+  const createRoom = async (expiresInMinutes: number) => {
     setBusy(true);
     setMessage("");
     try {
       const response = await fetch("/api/game/rooms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ expiresInHours }),
+        body: JSON.stringify({ expiresInMinutes }),
       });
       const data = await response.json();
       if (!response.ok) {
@@ -231,7 +231,7 @@ export default function Home() {
           {today ? (
             mode === "daily"
               ? `#${String(today.number).padStart(3, "0")} · ${formatKorean(today.date)}`
-              : mode === "practice" ? "연습 모드" : roomId ? `대결 방 #${roomId}` : "대결 모드"
+              : mode === "practice" ? "연습 모드" : roomId ? `Vs. Boldle #${roomId}` : "대결 모드"
           ) : "\u00A0"}
         </p>
         <p className="mt-2 text-xs text-ink/60">

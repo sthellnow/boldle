@@ -4,6 +4,18 @@ import type { RoomInfo } from "@/types/game";
 
 type RoomRecord = RoomInfo & { hash: string };
 
+export const MIN_ROOM_EXPIRY_MINUTES = 30;
+export const MAX_ROOM_EXPIRY_MINUTES = 24 * 60;
+
+export function isValidRoomExpiryMinutes(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= MIN_ROOM_EXPIRY_MINUTES &&
+    value <= MAX_ROOM_EXPIRY_MINUTES
+  );
+}
+
 function credentials() {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -31,8 +43,11 @@ async function command(args: string[]): Promise<unknown> {
 
 const keyFor = (roomId: string) => `boldle:room:${roomId}`;
 
-export async function createRoom(expiresInHours: number): Promise<RoomInfo> {
-  const ttl = expiresInHours * 60 * 60;
+export async function createRoom(expiresInMinutes: number): Promise<RoomInfo> {
+  if (!isValidRoomExpiryMinutes(expiresInMinutes)) {
+    throw new RangeError("Room expiry must be between 30 and 1440 minutes");
+  }
+  const ttl = expiresInMinutes * 60;
   const expiresAt = Date.now() + ttl * 1000;
   for (let attempt = 0; attempt < 5; attempt++) {
     const roomId = String(randomInt(100_000, 1_000_000));

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createRoom } from "@/lib/rooms";
+import { createRoom, isValidRoomExpiryMinutes } from "@/lib/rooms";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
@@ -10,14 +10,14 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "INVALID_BODY" }, { status: 400, headers: NO_STORE });
   }
-  const hours = body && typeof body === "object" && "expiresInHours" in body
-    ? body.expiresInHours
+  const minutes = body && typeof body === "object" && "expiresInMinutes" in body
+    ? body.expiresInMinutes
     : undefined;
-  if (typeof hours !== "number" || !Number.isInteger(hours) || hours < 1 || hours > 168) {
+  if (!isValidRoomExpiryMinutes(minutes)) {
     return NextResponse.json({ error: "INVALID_EXPIRY" }, { status: 400, headers: NO_STORE });
   }
   try {
-    return NextResponse.json(await createRoom(hours), { headers: NO_STORE });
+    return NextResponse.json(await createRoom(minutes), { headers: NO_STORE });
   } catch (error) {
     console.error("Failed to create a game room:", error);
     return NextResponse.json({ error: "ROOM_SERVICE_UNAVAILABLE" }, { status: 503, headers: NO_STORE });
