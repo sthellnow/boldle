@@ -304,15 +304,23 @@ export default function Home() {
       ) : (
         <p className="text-center text-ink/60" role="status">{message || "불러오는 중이에요…"}</p>
       )}
-      <footer className="mt-10 border-t border-ink/10 pt-4 text-center text-sm text-ink/60">
-        <a
-          href="https://github.com/sthellnow/boldle"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline hover:text-pink"
-        >
-          GitHub
-        </a>
+      <footer className="mt-8 border-t border-ink/10 pt-4 text-center text-sm text-ink/60">
+        <details className="rounded-2xl bg-white/60 px-4 py-3 text-xs">
+          <summary className="cursor-pointer font-medium text-ink/70">
+            Q. 왜 5개 속성을 다 맞췄는데 정답이 아니라고 뜨나요?
+          </summary>
+          <p className="mt-2">A. 소녀의 잘못이 아닌 데스와 에피드를 탓하는 데스와</p>
+        </details>
+        <div className="mt-4">
+          <a
+            href="https://github.com/sthellnow/boldle"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-pink"
+          >
+            GitHub
+          </a>
+        </div>
       </footer>
     </main>
   );
