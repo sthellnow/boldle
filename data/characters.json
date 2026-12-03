@@ -1793,5 +1793,18 @@
       "position": "back",
       "attackType": "physical"
     }
+  },
+  {
+    "id": "apostle_139",
+    "name": "머피",
+    "aliases": [],
+    "image": "/assets/characters/139.webp",
+    "attribute": {
+      "personality": "depressed",
+      "race": "witch",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
   }
 ]
