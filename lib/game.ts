@@ -45,6 +45,12 @@ export function answerForPractice(roundId: string): Character {
   return characters[hash.readUInt32BE(0) % characters.length];
 }
 
+export function answerForRoom(roomHash: string): Character {
+  if (characters.length === 0) throw new Error("No valid characters in data/characters.json");
+  const hash = createHash("sha256").update(`room:${roomHash}:${secret()}`).digest();
+  return characters[hash.readUInt32BE(0) % characters.length];
+}
+
 // 서버가 처리한 추측 목록임을 증명하는 서명 (DB 없이 추측 횟수 위조 방지)
 export function signState(date: string, ids: string[]): string {
   return createHmac("sha256", secret()).update(`state:${date}:${ids.join(",")}`).digest("hex");

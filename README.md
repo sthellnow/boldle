@@ -17,3 +17,9 @@
   (속성 폴더: `personality`, `race`, `role`, `position`, `attackType` / 파일명: `characters.json`에 쓰는 값 코드 그대로).
   파일이 없으면 아이콘만 숨겨지고 텍스트는 그대로 나온다. 확장자는 `GameResult.tsx`의 `ICON_EXT`에서 변경.
 - 캐릭터 이미지는 현재 숨김 상태. 준비되면 `components/GameResult.tsx`의 `SHOW_IMAGE`를 `true`로 변경한다.
+
+## 대결 모드
+
+- 대결 방은 30분, 1시간, 3시간, 6시간, 12시간, 24시간 중 선택한 기간 동안 유지되며, 방 번호가 포함된 `?room=000000` 링크를 공유해 같은 정답을 풀 수 있다.
+- 방 번호와 서버 전용 난수 해시는 Upstash Redis에 TTL과 함께 저장된다. 배포 환경에 `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `DAILY_SECRET`을 설정해야 한다.
+- 각 플레이어의 추측 기록은 브라우저에 저장되며, 정답은 방 해시를 사용해 서버에서 결정된다.
