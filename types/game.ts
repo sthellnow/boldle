@@ -18,4 +18,12 @@ export type SavedGame = {
   roomId?: string;
 };
 export type RoomInfo = { roomId: string; expiresAt: number };
+export const ROOM_EXPIRY_OPTIONS = [
+  { minutes: 30, label: "30분" },
+  { minutes: 60, label: "1시간" },
+  { minutes: 180, label: "3시간" },
+  { minutes: 360, label: "6시간" },
+  { minutes: 720, label: "12시간" },
+  { minutes: 1440, label: "24시간" },
+] as const;
 export const MAX_GUESSES = 8;

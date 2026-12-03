@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes, randomInt } from "crypto";
-import type { RoomInfo } from "@/types/game";
+import { ROOM_EXPIRY_OPTIONS, type RoomInfo } from "@/types/game";
 
 type RoomRecord = RoomInfo & { hash: string };
 
@@ -12,7 +12,8 @@ export function isValidRoomExpiryMinutes(value: unknown): value is number {
     typeof value === "number" &&
     Number.isInteger(value) &&
     value >= MIN_ROOM_EXPIRY_MINUTES &&
-    value <= MAX_ROOM_EXPIRY_MINUTES
+    value <= MAX_ROOM_EXPIRY_MINUTES &&
+    ROOM_EXPIRY_OPTIONS.some(({ minutes }) => minutes === value)
   );
 }
 
@@ -45,7 +46,7 @@ const keyFor = (roomId: string) => `boldle:room:${roomId}`;
 
 export async function createRoom(expiresInMinutes: number): Promise<RoomInfo> {
   if (!isValidRoomExpiryMinutes(expiresInMinutes)) {
-    throw new RangeError("Room expiry must be between 30 and 1440 minutes");
+    throw new RangeError("Room expiry must use an allowed duration between 30 and 1440 minutes");
   }
   const ttl = expiresInMinutes * 60;
   const expiresAt = Date.now() + ttl * 1000;
