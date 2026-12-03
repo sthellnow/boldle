@@ -304,6 +304,16 @@ export default function Home() {
       ) : (
         <p className="text-center text-ink/60" role="status">{message || "불러오는 중이에요…"}</p>
       )}
+      <footer className="mt-10 border-t border-ink/10 pt-4 text-center text-sm text-ink/60">
+        <a
+          href="https://github.com/sthellnow/boldle/blob/main/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-pink"
+        >
+          README.md
+        </a>
+      </footer>
     </main>
   );
 }
