@@ -1799,7 +1799,7 @@
     "name": "머피",
     "aliases": [],
     "image": "/assets/characters/139.webp",
-    "attribute": {
+    "attributes": {
       "personality": "depressed",
       "race": "witch",
       "role": "dealer",
