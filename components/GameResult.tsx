@@ -28,10 +28,11 @@ type Props = {
   number: number;
   maxGuesses: number;
   practice?: boolean;
+  roomId?: string;
   onNewPracticeRound?: () => void;
 };
 
-export function buildShareText(game: SavedGame, number: number, max: number) {
+export function buildShareText(game: SavedGame, number: number, max: number, roomId: string | undefined, siteUrl: string) {
   const lines = game.guesses.map((g) => {
     const indicators = g.attributes
       ?.slice()
@@ -41,7 +42,9 @@ export function buildShareText(game: SavedGame, number: number, max: number) {
     return indicators || "";
   }).filter(Boolean).join("\n");
   const score = game.status === "won" ? `${game.guesses.length}/${max}` : `X/${max}`;
-  return `Boldle #${String(number).padStart(3, "0")}${lines ? `\n\n${lines}` : ""}\n\n${score}`;
+  const label = roomId ? `vs. Boldle #${roomId}` : `Boldle #${String(number).padStart(3, "0")}`;
+  const normalizedSiteUrl = siteUrl.replace(/\/+$/, "");
+  return `${label}${lines ? `\n\n${lines}` : ""}\n\n${score}\n\n${normalizedSiteUrl}`;
 }
 
 async function copy(text: string) {
@@ -54,7 +57,7 @@ async function copy(text: string) {
   return ok;
 }
 
-export default function GameResult({ game, number, maxGuesses, practice = false, onNewPracticeRound }: Props) {
+export default function GameResult({ game, number, maxGuesses, practice = false, roomId, onNewPracticeRound }: Props) {
   const [copied, setCopied] = useState<null | boolean>(null);
   const a = game.answer;
   const won = game.status === "won";
@@ -94,7 +97,7 @@ export default function GameResult({ game, number, maxGuesses, practice = false,
       ) : (
         <>
           <button
-            onClick={async () => setCopied(await copy(buildShareText(game, number, maxGuesses)))}
+            onClick={async () => setCopied(await copy(buildShareText(game, number, maxGuesses, roomId, window.location.origin)))}
             className="mt-5 w-full rounded-2xl bg-mint px-4 py-3 font-display text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
           >
             결과 복사
@@ -103,7 +106,7 @@ export default function GameResult({ game, number, maxGuesses, practice = false,
             {copied === true && "복사했어요. 원하는 곳에 붙여넣으세요."}
             {copied === false && "복사하지 못했어요. 브라우저 권한을 확인해 주세요."}
           </p>
-          <p className="mb-2 text-center text-xs text-ink/60">주의: 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있습니다.</p>
+          <p className="mb-2 text-center text-xs text-ink/60">주의: 결과 복사 버튼이 아닌 캡처 등으로 공유된 정답 및 풀이 과정의 경우 스포일러가 있을 수 있어요.</p>
         </>
       )}
     </section>
